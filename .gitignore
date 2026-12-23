@@ -1,0 +1,6 @@
+# 이전 작업 보관본
+.old/
+# Poly Haven CC0 원본 소재(약 500MB, 100MB 넘는 파일 포함). Blender 장면을 다시 만들 때만 필요하다
+assets/
+__pycache__/
+*.blend1

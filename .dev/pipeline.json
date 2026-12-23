@@ -1,0 +1,216 @@
+{
+  "goal": "숲속 호수를 1인칭으로 자유롭게 걸으며 감상하는 웹페이지",
+  "criteria": [
+    {
+      "label": "Blender 풍경 제작",
+      "steps": [
+        "brief",
+        "assets",
+        "scene"
+      ]
+    },
+    {
+      "label": "기준 이미지 3장 생성",
+      "steps": [
+        "reference"
+      ]
+    },
+    {
+      "label": "웹용 경량화와 실시간 풍경 실행",
+      "steps": [
+        "optimize",
+        "export",
+        "load",
+        "render"
+      ]
+    },
+    {
+      "label": "마우스 시점과 WASD 이동, Shift 달리기, Esc 해제",
+      "steps": [
+        "input"
+      ]
+    },
+    {
+      "label": "지면 추종과 나무·경계 충돌",
+      "steps": [
+        "collide"
+      ]
+    },
+    {
+      "label": "자동 화질 조절",
+      "steps": [
+        "quality"
+      ]
+    },
+    {
+      "label": "깊이에 따른 감속과 수영",
+      "steps": [
+        "swim"
+      ]
+    },
+    {
+      "label": "브라우저 동작·화질 검증, 내장 GPU 1080p 30FPS 이상, 초기 전송 80MB 이하",
+      "steps": [
+        "verify"
+      ],
+      "requireVerification": true
+    }
+  ],
+  "nodes": {
+    "brief": {
+      "id": "brief",
+      "name": "풍경 콘셉트",
+      "note": "[합의] 늦은 오후 숲속 호수, 약 120m x 120m, 1인칭 자유 보행, 데스크톱 전용",
+      "status": "done"
+    },
+    "assets": {
+      "id": "assets",
+      "name": "소재 준비",
+      "note": "[합의] .old/assets의 CC0 실사 소재를 복사해 재사용",
+      "status": "done"
+    },
+    "scene": {
+      "id": "scene",
+      "name": "Blender 장면 구성",
+      "note": "Python 스크립트로 지형, 식생, 물, 조명을 재현 가능하게 생성",
+      "status": "done"
+    },
+    "reference": {
+      "id": "reference",
+      "name": "Cycles 기준 이미지",
+      "note": "[합의] 대표 시점 3곳(pier, path, shore) 풍경 승인. 웹 화질의 비교 기준",
+      "status": "done"
+    },
+    "optimize": {
+      "id": "optimize",
+      "name": "경량화와 조명 굽기",
+      "note": "blender/export.py: 전나무 메시 2단계 + 먼 나무 12방향 이미지, 햇빛 그림자와 간접광 bake",
+      "status": "done"
+    },
+    "export": {
+      "id": "export",
+      "name": "웹용 내보내기",
+      "note": "GLB 2개, WebP 텍스처, 지형 높이와 배치 바이너리 (web/ 전체 약 27MB)",
+      "status": "done"
+    },
+    "load": {
+      "id": "load",
+      "name": "웹 로딩",
+      "note": "진행률 표시, 실패 시 오류 안내와 재시도",
+      "status": "done"
+    },
+    "render": {
+      "id": "render",
+      "name": "실시간 풍경 렌더링",
+      "note": "Three.js. 인스턴싱, 하늘, 안개, 물, 바람, 색보정 [합의] Three.js 다운로드 포함, 내보내기부터 검증까지 L4로 진행",
+      "status": "done"
+    },
+    "input": {
+      "id": "input",
+      "name": "시점과 이동 입력",
+      "note": "마우스 시점, WASD 이동, Shift 달리기, Esc 해제",
+      "status": "done"
+    },
+    "collide": {
+      "id": "collide",
+      "name": "지면과 충돌",
+      "note": "지면 높이를 따라 걷고 나무와 영역 경계에서 멈춤. 깊은 물을 막던 규칙은 swim으로 대체",
+      "status": "done"
+    },
+    "quality": {
+      "id": "quality",
+      "name": "자동 화질 조절",
+      "note": "프레임이 낮으면 해상도, 풀 밀도, 그림자 순으로 낮춤",
+      "status": "done"
+    },
+    "verify": {
+      "id": "verify",
+      "name": "검증",
+      "note": "실제 브라우저에서 콘솔 오류, 기준 이미지 비교, FPS, 이동 경로 점검. [합의] 목표: 개발 PC 내장 GPU 1080p에서 30FPS 이상, 초기 전송 80MB 이하. [결과] 산책로 한 바퀴 평균 20.9ms(약 48FPS), 하위 5% 49ms. 걷기 검사: node web/walk.test.mjs",
+      "status": "done"
+    },
+    "swim": {
+      "id": "swim",
+      "name": "물속 걷기와 수영",
+      "note": "[요청] 얕은 물가는 걷고, 깊어질수록 점점 느려지며, 어느 정도 깊어지면 수영. [구현값] 수심 1.3m부터 수영, 걷기 2.1→0.9m/s, 달리기 4.6→1.5m/s. 깊은 쪽 선착장 둘레는 막음. [검증] node web/walk.test.mjs, 실제 Chrome에서 진입·수영·선착장 앞 멈춤·뭍으로 나오기",
+      "status": "done"
+    }
+  },
+  "features": [
+    {
+      "id": "landscape",
+      "name": "실사풍 풍경 제작",
+      "paths": [
+        {
+          "label": "기본",
+          "steps": [
+            "brief",
+            "assets",
+            "scene",
+            "reference",
+            "optimize",
+            "export"
+          ]
+        },
+        {
+          "label": "풍경 반려 시 수정",
+          "steps": [
+            "reference",
+            "scene",
+            "reference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "view",
+      "name": "웹에서 풍경 보기",
+      "paths": [
+        {
+          "label": "기본",
+          "steps": [
+            "export",
+            "load",
+            "render",
+            "verify"
+          ]
+        },
+        {
+          "label": "저사양 또는 프레임 저하",
+          "steps": [
+            "render",
+            "quality",
+            "render",
+            "verify"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "name": "직접 걸어다니기",
+      "paths": [
+        {
+          "label": "기본",
+          "steps": [
+            "load",
+            "input",
+            "collide",
+            "render",
+            "verify"
+          ]
+        },
+        {
+          "label": "물에 들어갈 때",
+          "steps": [
+            "input",
+            "collide",
+            "swim",
+            "render",
+            "verify"
+          ]
+        }
+      ]
+    }
+  ]
+}
